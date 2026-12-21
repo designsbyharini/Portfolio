@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full story · BankGPT case study · Harini</title>
+<meta name="claude:search" content="A product design case study for an AI banking assistant that answers with interactive widgets instead of paragraphs. Black and white editorial layout with large type, research findings, phone mock-ups of chat flows and a light and dark toggle.">
+<script>{let m;try{m=localStorage.getItem('hero-mode')}catch(e){}document.documentElement.dataset.mode=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff3d2e;--ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.16,1,.3,1)}
+html[data-mode=light]{color-scheme:light;--bg:#f5f5f5;--ink:#0a0a0a;--mute:#737373;--line:#dcdcdc;--card:#ebebeb;--dock:rgba(255,255,255,.78);--hov:#ffffff;--shadow:rgba(0,0,0,.12)}
+html[data-mode=dark]{color-scheme:dark;--bg:#0a0a0a;--ink:#f5f5f5;--mute:#8f8f8f;--line:#262626;--card:#161616;--dock:rgba(28,28,28,.72);--hov:#2e2e2e;--shadow:rgba(0,0,0,.5)}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:6px}
+.wrap{padding-inline:clamp(16px,2.4vw,32px)}
+
+/* top bar */
+header{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.time{display:flex;gap:22px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.time span+span{color:var(--mute)}
+.switch{width:46px;height:24px;border-radius:99px;background:var(--ink);border:0;position:relative;cursor:pointer;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--bg);transition:transform .5s var(--ease)}
+:root[data-mode=dark] .switch::after{transform:translateX(22px)}
+.mail{justify-self:end;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 16px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:500;cursor:pointer;background:transparent;transition:border-color .3s}
+.mail:hover{border-color:var(--ink)}
+.mail i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;font-size:11px}
+
+/* floating pill nav */
+.dock{position:fixed;left:50%;bottom:22px;z-index:30;transform:translate(-50%,120px);display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:var(--dock);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.go .dock{transform:translate(-50%,0);transition:transform 1s 1s var(--out)}
+.dock .me{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.dock a{height:36px;display:flex;align-items:center;padding:0 16px;border-radius:99px;font-size:14px;font-weight:500;transition:background .3s}
+.dock a:hover,.dock a.on{background:var(--hov)}
+
+.list{padding-block:clamp(50px,8vw,110px)}
+.list a{display:grid;grid-template-columns:1fr auto;gap:16px;padding:22px 0;border-top:1px solid var(--line);font-size:clamp(26px,4vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1.05;transition:padding .5s var(--out)}
+.list a:last-of-type{border-bottom:1px solid var(--line)}
+.list a small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--mute);align-self:center;text-align:right}
+.list a:hover{padding-left:16px}
+.note{font-size:12px;color:var(--mute);margin-top:18px}
+
+
+.wrap{padding-inline:clamp(16px,4vw,56px)}
+main{max-width:1280px;margin:0 auto}
+.top{padding-top:clamp(120px,16vw,200px);padding-bottom:clamp(40px,6vw,80px)}
+.back{font-size:13px;color:var(--mute);display:inline-block;margin-bottom:28px}
+.back:hover{color:var(--ink)}
+h1{margin:0;font-size:clamp(64px,12vw,190px);font-weight:600;letter-spacing:-.055em;line-height:.88}
+.lede{font-size:clamp(22px,2.6vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.15;max-width:24ch;margin:28px 0 0}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,80px);padding-top:20px;border-top:1px solid var(--line)}
+.meta b{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.meta span{font-size:15px}
+.fine{font-size:12px;color:var(--mute);margin-top:22px}
+section.s{padding-block:clamp(60px,9vw,120px);border-top:1px solid var(--line)}
+.lbl{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 18px}
+h2{margin:0 0 clamp(24px,4vw,48px);font-size:clamp(30px,4.2vw,62px);font-weight:500;letter-spacing:-.04em;line-height:1.03;max-width:22ch}
+p{max-width:62ch}
+.body{font-size:clamp(16px,1.25vw,18px)}
+.tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tldr div{background:var(--bg);padding:clamp(20px,2.4vw,32px)}
+.tldr b{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-bottom:10px}
+.tldr p{margin:0;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px)}
+.rows>div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows b{font-weight:600}
+.rows p{margin:0}
+.rows small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
+.stat{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;margin:40px 0;padding:32px;border-radius:20px;background:var(--card)}
+.stat strong{font-size:clamp(80px,12vw,180px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+.stat p{margin:0;font-size:18px;max-width:40ch}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cmp>div{border-radius:20px;padding:28px;background:var(--card)}
+.cmp .t{font-size:15px;color:var(--mute);line-height:1.6}
+.cmp .t mark{background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--or)}
+.stage{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;flex-wrap:wrap;padding:clamp(28px,5vw,64px) 16px;border-radius:24px;background:var(--card);margin:32px 0}
+.stage figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.stage figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:26ch}
+.ph{width:270px;border-radius:32px;padding:22px 16px;background:var(--bg);box-shadow:0 24px 60px var(--shadow),inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px;font-size:12.5px}
+.ph .me{align-self:flex-end;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:16px 16px 4px 16px;max-width:85%}
+.ph .ai{color:var(--ink);max-width:90%}
+.w{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px}
+.w small{color:var(--mute);font-size:11.5px}
+.w strong{font-size:22px;letter-spacing:-.03em;font-weight:600}
+.w .r{display:flex;justify-content:space-between;gap:8px;font-size:12px}.w .r span:first-child{color:var(--mute)}
+.w .ins{font-size:11.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.w .ins b{color:var(--ink);font-weight:600}
+.btn{display:block;text-align:center;padding:10px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips i{font-style:normal;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+.ask{border:1px solid var(--line);border-radius:99px;padding:9px 12px;color:var(--mute);font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);align-self:flex-start}
+.tag.or{border-color:var(--or);color:var(--or)}
+.parts{counter-reset:p;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.parts div{border-top:2px solid var(--ink);padding-top:14px}
+.parts div::before{counter-increment:p;content:"0" counter(p);font-size:12px;color:var(--mute);display:block;margin-bottom:8px}
+.parts b{display:block;margin-bottom:6px}.parts p{margin:0;font-size:14px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps span{color:var(--mute);font-size:13px}.steps b{font-weight:600}.steps p{margin:0;color:var(--mute)}
+.voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.voice div{padding:24px;border-radius:20px;border:1px solid var(--line)}
+.voice q{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:10px;quotes:"\201C" "\201D"}
+.voice p{margin:0;color:var(--mute);font-size:14px}
+.shot{width:290px;border-radius:36px;padding:8px;background:#0a0a0a;box-shadow:0 30px 80px var(--shadow)}.shot img{display:block;width:100%;height:auto;border-radius:28px}
+html[data-mode=dark] .shot{background:#262626;box-shadow:0 0 0 1px #3a3a3a,0 30px 80px rgba(0,0,0,.6)}
+html[data-mode=dark] .ph{background:#0f0f0f;box-shadow:0 0 0 1px #333,0 30px 80px rgba(0,0,0,.6)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.cta a{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:99px;font-weight:500;font-size:14px;border:1px solid var(--line)}.cta a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:8px}
+.proc a{position:relative;padding:18px 14px 0 0;border-top:2px solid var(--line);font-size:14px;font-weight:500;transition:border-color .3s}
+.proc a:hover{border-color:var(--ink)}
+.proc a::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.proc small{display:block;color:var(--mute);font-weight:400;font-size:12.5px;margin-top:4px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:14px}
+.board>*{background:var(--bg);padding:16px}
+.board .h{font-size:12px;color:var(--mute);font-weight:500;background:var(--card)}
+.board .d{font-weight:600}
+.lad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+.lad div{padding:18px;border-radius:16px;border:1px solid var(--line);font-size:14px}
+.lad div.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lad b{display:block;font-size:12px;opacity:.6;font-weight:500;margin-bottom:6px}
+@media(max-width:820px){.proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.board{grid-template-columns:1fr 1fr}.lad{grid-template-columns:1fr 1fr}}
+.next{display:block;padding-block:clamp(60px,9vw,120px);border-top:1px solid var(--line)}
+.next small{display:block;color:var(--mute);font-size:13px;margin-bottom:10px}
+.next strong{font-size:clamp(48px,9vw,140px);font-weight:600;letter-spacing:-.055em;line-height:.9;transition:letter-spacing .8s var(--out)}
+.next:hover strong{letter-spacing:-.035em}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--out),transform 1s var(--out)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.meta,.tldr{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.cmp,.voice{grid-template-columns:1fr}.rows>div,.steps li{grid-template-columns:1fr;gap:6px}.parts{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.wipe{position:fixed;inset:0;z-index:90;pointer-events:none}
+.plate{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:clamp(20px,4vw,56px);border-radius:24px;background:#f5f5f5;margin:32px 0}
+.plate figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.plate img{display:block;max-width:100%;height:auto}
+.plate figcaption{font-size:13px;color:#737373;text-align:center;max-width:34ch}
+html[data-mode=dark] .plate{box-shadow:0 0 0 1px #262626}
+figure.plate{flex-direction:column;align-items:center}
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.tags div{border-top:1px solid var(--line);padding-top:12px;font-size:14px}.tags span{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.long{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:32px;padding:22px 24px 22px 28px;border-radius:20px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;max-width:640px;border:0}
+.long small{display:block;font-weight:400;font-size:13px;opacity:.65;margin-top:4px;letter-spacing:0}
+.long i{width:48px;height:48px;border-radius:50%;background:var(--or);color:#0a0a0a;display:grid;place-items:center;font-style:normal;flex:none;transition:transform .4s var(--out)}
+.long:hover i{transform:translateX(6px)}
+@media(max-width:820px){.tags{grid-template-columns:1fr 1fr}}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px 0}.toc a{font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mute);text-decoration:none}.toc a:hover{color:var(--ink);border-color:var(--ink)}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.dec>div{padding:28px;border-radius:20px;background:var(--card)}.dec>div.on{outline:2px solid var(--ink)}.dec span{font-size:12px;color:var(--mute)}.dec b{display:block;font-size:20px;letter-spacing:-.02em;margin:10px 0 14px}.dec p{margin:0 0 8px;font-size:14px;color:var(--mute)}.dec i{font-style:normal;color:var(--ink);margin-right:6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px 0}.nums div{font-size:14px;color:var(--mute)}.nums strong{display:block;font-size:clamp(36px,5vw,64px);font-weight:600;letter-spacing:-.05em;color:var(--ink);line-height:1;margin-bottom:8px}
+h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:48px 0 8px}
+.parts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tl{list-style:none;margin:0;padding:0}.tl li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}.tl span{display:inline-block;width:52px;color:var(--mute);font-size:13px}.tl i{display:block;color:var(--mute);margin:4px 0 0 52px}
+.rows b small{display:block;font-weight:400}
+@media(max-width:820px){.dec,.nums,.parts.four{grid-template-columns:1fr 1fr}}
+
+/* v3 overrides: calmer CTAs, readable small type */
+.lbl{font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.01em;margin-bottom:20px}
+.fine{font-size:14px}
+.meta b,.tldr b,.board .h,.lad b,.dec span,.tags span,.proc small{font-size:14px}
+.rows small,.parts p,.nums div,.tl span,.toc a{font-size:15px}
+.plate figcaption,.stage figcaption{font-size:15px;color:#555;max-width:44ch;line-height:1.5}
+.stage figcaption{color:var(--mute)}
+.mini small{font-size:12px}
+.cta a{font-size:15px}
+.cta a.sec{border:0;padding:0 6px;gap:10px;height:46px;color:var(--ink)}
+.cta a.sec span{border-bottom:1px solid var(--line);padding-bottom:3px;transition:border-color .3s}
+.cta a.sec:hover span{border-color:var(--ink)}
+.cta a.sec i{font-style:normal;transition:transform .4s var(--out)}.cta a.sec:hover i{transform:translateX(4px)}
+.long{display:inline-flex;align-items:baseline;gap:14px;margin:8px 0 0;padding:0;background:none;color:var(--ink);border:0;border-radius:0;max-width:none;font-size:clamp(22px,2.4vw,32px);font-weight:500;letter-spacing:-.03em;text-decoration:none}
+.long span{border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .3s}.long:hover span{border-color:var(--ink)}
+.long small{display:block;font-size:15px;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:10px;border:0}
+.long i{width:auto;height:auto;background:none;color:var(--or);display:inline;font-style:normal;transition:transform .4s var(--out)}
+.long:hover i{transform:translateX(6px)}
+.endcs{padding-block:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line);margin-top:clamp(48px,8vw,96px)}
+.backpill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:99px;background:var(--dock);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);font-size:14px;font-weight:500;justify-self:start;color:var(--ink);text-decoration:none;transition:background .3s}
+.backpill:hover{background:var(--hov)}
+
+/* v4 dock + dark cards */
+.dock{background:var(--ink);color:var(--bg);box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 0 1px rgba(128,128,128,.25)}
+.dock a:hover,.dock a.on{background:rgba(128,128,128,.28)}
+.dock a.me{width:40px;height:40px;padding:0;border-radius:50%;overflow:hidden;background:var(--bg)}
+.dock a.me img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)}
+.dock a.me:hover{box-shadow:0 0 0 2px var(--or)}
+html[data-mode=dark]{--card:#1c1c1c}
+
+/* colour photos */
+.meph img,.dock a.me img,.fav{filter:none!important}
+.hl{color:var(--or)}
+/*toc-list*//*toc-nav*/.toc{position:relative;background:var(--card,rgba(128,128,128,.06));border:1px solid var(--line);border-radius:20px;padding:56px 28px 14px!important;margin:24px clamp(16px,4vw,56px) 0}.toc::before{content:"Jump to a chapter";position:absolute;top:22px;left:28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.toc a{position:relative;padding:13px 30px 13px 0!important;transition:color .2s}.toc a::after{content:"\2193";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--mute);transition:transform .2s,color .2s}.toc a:hover::after{color:#ff3d2e;transform:translateY(-30%)}.toc a:focus-visible{outline:2px solid #ff3d2e;outline-offset:2px}.toc{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 32px!important;padding-block:8px 0}.toc a{display:flex!important;gap:14px;align-items:baseline;font-size:15px!important;padding:13px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;color:var(--ink)!important;text-decoration:none}.toc a span{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;min-width:22px}.toc a:hover{color:#ff3d2e!important}.toc a:hover span{color:#ff3d2e}</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="backpill" href="index.html#work"><span aria-hidden="true">←</span> Back to portfolio</a><span id="clock" hidden></span>
+  <button class="switch" id="switch" type="button" aria-label="Dark mode" aria-pressed="false"></button>
+  <a class="mail" href="index.html#contact"><span class="t">Say hello</span><i aria-hidden="true">→</i></a>
+</header>
+<main>
+  <div class="top wrap">
+    <a class="back" href="bankgpt.html">← Short version</a>
+    <h1>BankGPT</h1>
+    <p class="lede">The full story. Research, every round of iteration, every flow, and what still doesn't line up.</p>
+    <div class="meta">
+      <div><b>Role</b><span>Lead UI/UX Designer</span></div>
+      <div><b>Team</b><span>Me (lead), 2 designers, 1 PM</span></div>
+      <div><b>Platform</b><span>Techurate’s TigiOS (now ABX), used by 40+ financial institutions in 20+ countries</span></div>
+      <div><b>Status</b><span>Live with an existing bank client since March 2026. Demoed to new banks at Connected Banking Summit, Ethiopia, July 2026. Now listed as a product on techurate.com.</span></div>
+    </div>
+    <div class="cta"><a class="pri" href="bankgpt-prototype.html">Try the prototype →</a><a href="https://www.figma.com/design/maM2NRZkeB0NDyXN3yeXQk/BankGPT?node-id=14-1215">Figma file ↗</a></div>
+    <p class="fine">Screens are redrawn and renamed to protect the client. The flows, research and decisions are mine. Screens use the ABX default theme (graphite, paper and ABX blue), which each bank swaps for its own brand colour.</p>
+  </div>
+
+  <nav class="wrap toc" aria-label="Jump to a chapter">
+    <a href="#l01"><span>01</span>Where it started</a><a href="#l02"><span>02</span>Exploration board</a><a href="#l03"><span>03</span>Research</a><a href="#l04"><span>04</span>Landscape</a><a href="#l05"><span>05</span>Themes</a><a href="#l06"><span>06</span>Why widgets</a><a href="#l07"><span>07</span>Testing the early build</a><a href="#l08"><span>08</span>A Tuesday night</a><a href="#l09"><span>09</span>How answers are built</a><a href="#l10"><span>10</span>Wireframes</a><a href="#l11"><span>11</span>Iteration</a><a href="#l12"><span>12</span>Home</a><a href="#l13"><span>13</span>Advice flows</a><a href="#l14"><span>14</span>Money moves</a><a href="#l15"><span>15</span>Widget system</a><a href="#l16"><span>16</span>Stress test</a><a href="#l17"><span>17</span>Gaps</a><a href="#lg"><span>18</span>Guardrails</a><a href="#l18"><span>19</span>Loans</a><a href="#l19"><span>20</span>Trade-offs</a><a href="#l20"><span>21</span>Takeaways and next</a>
+  </nav>
+
+  <section class="s wrap rv">
+    <p class="lbl">The ask</p>
+    <div class="rows body">
+      <div><b>The ask</b><p>Our CEO wanted an AI assistant for banks on our platform: launch it with an existing client, then show it to new banks at the Connected Banking Summit. Brief: make everyday banking easier with AI. There was an early build to test against.</p></div>
+      <div><b>Who it's for</b><p>Customers of banks on Techurate's platform who would rather ask than dig through menus.</p></div>
+      <div><b>My share</b><p>I set the research direction, designed the interaction model, the five-part answer structure and the widget system, and made the final design calls. Two designers researched the likely user groups and the prompts people would type, and iterated on the visuals. I reviewed their work against the widget anatomy, so every answer stayed consistent.</p></div>
+      <div><b>Constraints</b><p>A bank client who doubted AI belonged in real banking. A fixed launch, then a summit date, so text flows came first.</p></div>
+      <div><b>How I'd know it worked</b><p>Time from question to answer, text reply versus widget reply, and 30-day return rate.</p></div>
+      <div><b>How I used AI</b><p>To draft and test prompts and response wording, prototype widget answers quickly, and critique flows against the research. The concept, research direction and decisions are mine.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv">
+    <p class="lbl">Three decisions that shaped it</p>
+    <div class="dec">
+      <div><span>01</span><b>Answer with widgets, not paragraphs.</b><p><i>Weighed</i> Plain chat, forms in chat, or small cards with numbers and one action.</p><p><i>Why</i> Show the answer, don't describe it. Speed builds trust.</p><p><i>Cost</i> A designed component per answer, one widget language to maintain.</p></div>
+      <div><span>02</span><b>Nothing happens without a yes.</b><p><i>Weighed</i> Act when intent is clear, or always confirm before money moves.</p><p><i>Why</i> A fast wrong answer costs more trust than a slow right one.</p><p><i>Cost</i> One extra tap on every transaction.</p></div>
+      <div><span>03</span><b>Start with low-risk tasks.</b><p><i>Weighed</i> Build everything at once, or read-only tasks first.</p><p><i>Why</i> The client doubted AI. Start where mistakes are harmless.</p><p><i>Cost</i> The impressive flows came later.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l01">
+    <p class="lbl">01 · Where it started</p>
+    <h2>Millions already talk to their bank. Most assistants still reply like a help centre.</h2>
+    <p class="body">Bank of America’s Erica has handled over 3.2 billion conversations. People are ready to talk to their bank. The replies are what need work.</p>
+    <h3>Six things I took from Erica</h3>
+    <div class="rows body">
+      <div><b>Proactive insights</b><p>About half of Erica chats start with a suggestion from Erica.<small>In BankGPT: today's reminders on home, the "run low before month end" forecast.</small></p></div>
+      <div><b>Weekly spending snapshot</b><p>Spend Path shows where money went.<small>In BankGPT: "How am I doing this month?" and statement analysis.</small></p></div>
+      <div><b>Watching recurring charges</b><p>Flags price rises, duplicates, refunds.<small>In BankGPT: the AI Insight line and the opportunity nudge.</small></p></div>
+      <div><b>Tap, voice or text</b><p>Any input works.<small>In BankGPT: the same widgets whether you type or speak.</small></p></div>
+      <div><b>Lock a lost card</b><p>Switch it off, and back on.<small>In BankGPT: "Block my card", temporary or permanent.</small></p></div>
+      <div><b>Handing over to a person</b><p>A specialist picks up where the chat left off.<small>In BankGPT: "never lose progress". Human handoff is on my next list.</small></p></div>
+    </div>
+    <p class="fine">Sources: Bank of America Erica page and newsroom, Banking Dive, CX Dive, The Motley Fool.</p>
+    <div class="tldr" style="margin-top:40px">
+      <div><b>Started with</b><p>A broad brief and an early build.</p></div>
+      <div><b>Expected</b><p>We needed a smarter chatbot.</p></div>
+      <div><b>Changed my mind</b><p>Research pointed at feelings: worry, reassurance, control.</p></div>
+      <div><b>The question</b><p>How can conversational AI become a trusted way to bank every day?</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l02">
+    <p class="lbl">02 · Exploration board</p>
+    <h2>Everything I knew, guessed or wasn't sure about, on one board.</h2>
+    <p class="body" style="color:var(--mute)">Read each row left to right. Keeping sources apart meant a finding never got mistaken for a hunch.</p>
+    <div class="board">
+      <span class="h">From the research</span><span class="h">Open questions</span><span class="h">Early build findings</span><span class="h">Decision</span>
+      <span>Money creates anxiety. People check balance for reassurance. A verdict calms faster than numbers.</span><span>When does a nudge help, and when does it add worry?</span><span>"Am I okay this month?" got numbers, not an answer.</span><span class="d">Lead with a plain verdict, then numbers.</span>
+      <span>People say "send money to John", not commands, and expect quick options.</span><span>What happens with two Johns?</span><span>Same balance widget for every prompt.</span><span class="d">Chips everywhere. Ask instead of guess.</span>
+      <span>Trust comes from predictability. Numbers in a sentence feel less certain.</span><span>How to show certainty?</span><span>Transfers ended in text: no confirmation, no receipt.</span><span class="d">Widgets, and a clear "done".</span>
+      <span>People want control. Switching to voice shouldn't reset a task.</span><span>Should AI ever move money alone? How do you undo in a chat?</span><span>Not tested.</span><span class="d">Confirm before money moves. Edit, cancel, undo in the widget.</span>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l03">
+    <p class="lbl">03 · Research</p>
+    <h2>No budget for interviews, so we did desk research and turned it into prompts.</h2>
+    <div class="rows body">
+      <div><b>Our desk research<small>The 3 designers</small></b><p>We mapped user groups, their day-to-day banking, their limits, needs and past experience with bank apps. For each group we listed the questions they would ask and the answer each one needed.<small>So: the prompt list and the answer patterns came from these groups, and the early build tested them with real prompts.</small></p></div>
+      <div><b>University of Birmingham<small>Keeping it Human</small></b><p>Money creates anxiety and fear of mistakes. Trust comes from predictability. People want control even when AI helps.<small>So: reassure after every action, behave the same every time, never move money without confirmation.</small></p></div>
+      <div><b>ScienceDirect<small>Conversational Assistants in Banking</small></b><p>People write fragments like "send money to John" and expect follow-ups and quick options.<small>So: suggested replies after every answer, ask when unsure, never an empty chat.</small></p></div>
+      <div><b>Nature<small>AI-Activated Positive Emotions</small></b><p>400 banking users. Feeling guided and understood made people trust the tool and come back.<small>So: end every task positively, offer a small insight, not just an answer.</small></p></div>
+    </div>
+    <div class="stat"><strong>56%</strong><p>Efficiency explained 55.7% of why people stayed satisfied. So: quick and clear before clever.<br><small style="color:var(--mute)">What surprised me: I thought trust came from branding and security badges. It comes from how fast people get a clear answer.</small></p></div>
+  </section>
+
+  <section class="s wrap rv" id="l04">
+    <p class="lbl">04 · Landscape</p>
+    <h2>Assistants move through four stages. We aimed for the third.</h2>
+    <div class="lad">
+      <div><b>Stage 1</b>FAQ chatbot. Scripted answers.</div><div><b>Stage 2</b>Assistant. Completes tasks.</div><div class="on"><b>Stage 3 · BankGPT</b>Proactive companion. Guides before you ask.</div><div><b>Stage 4</b>Financial agent. Acts for you.</div>
+    </div>
+    <p class="fine" style="font-size:14px">Each step needs more trust and data. Jumping to an agent skips trust people haven't given yet.</p>
+    <div class="rows body" style="margin-top:32px">
+      <div><b>Revolut AIR</b><p>AI as the main way in, not a side feature. So the assistant can be the front door.</p></div>
+      <div><b>Google Maps</b><p>Directions don't reset when you switch to voice. So switching input never loses progress.</p></div>
+      <div><b>Uber and Amazon</b><p>Chat and screens share one task. Banking assistants usually send you back to menus.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l05">
+    <p class="lbl">05 · What kept coming up</p>
+    <h2>Four themes, every time.</h2>
+    <div class="parts four">
+      <div><b>Emotion</b><p>People need reassurance, not just results. A verdict first, a clear "done" last.</p></div>
+      <div><b>Language</b><p>The assistant should offer the first words. Chips before and after every widget.</p></div>
+      <div><b>Trust</b><p>Show the answer, don't describe it. Widgets, all built the same way.</p></div>
+      <div><b>Control</b><p>Nothing without a yes. Edit and undo inside the widget.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l06">
+    <p class="lbl">06 · Why widgets</p>
+    <h2>A small interactive card inside the chat. Every part traces back to evidence.</h2>
+    <div class="rows body">
+      <div><b>Balance checked for reassurance</b><p>The key number is the biggest thing on the card.</p></div>
+      <div><b>Speed builds trust</b><p>One glance, one action. No paragraph first.</p></div>
+      <div><b>No structured commands</b><p>Chips offer the next words. No blank box.</p></div>
+      <div><b>Fear of mistakes</b><p>Amount, payee and account together, before you confirm.</p></div>
+      <div><b>Control</b><p>Edit, cancel and undo live inside the widget.</p></div>
+      <div><b>"All responses are given as texts"</b><p>Our own test report. Every answer type got a widget.</p></div>
+    </div>
+    <div class="dec" style="margin-top:32px">
+      <div><span>A</span><b>Chat that replies in text</b><p>Numbers buried in sentences. Slow to scan, hard to trust.</p></div>
+      <div><span>B</span><b>Classic app plus AI tab</b><p>Two worlds. Tasks restart when you switch.</p></div>
+      <div class="on"><span>C · Chosen</span><b>Conversation with widgets</b><p>More design per scenario, every widget needs states. Accepted.</p></div>
+    </div>
+    <figure class="plate"><img src="img/bg-forecast.jpg?v=e" width="680" height="1350" alt="Forecast widget" style="width:280px"><figcaption>Status, numbers, advice, one action.</figcaption></figure>
+  </section>
+
+  <section class="s wrap rv" id="l07">
+    <p class="lbl">07 · Testing the early build</p>
+    <h2>Real prompts through the early build. Every mismatch became a ticket, and every fix a widget.</h2>
+    <figure class="plate"><img src="img/bg-early.jpg?v=c" width="1180" height="962" alt="Early build text reply" style="width:min(560px,100%)"><figcaption>The early build's reply to "Send 50 to Mike".</figcaption></figure>
+    <ol class="steps">
+      <li><span>"Send 2000 to Mike" (not saved)</span><b>Text only. No confirmation, no success widget.</b><p>Fear of mistakes: people must see who gets money. Proposed: "Add Mike" card, save toggle, edit anytime.</p></li>
+      <li><span>"Send 2000 to mike"</span><b>Same "show balance" widget for every prompt.</b><p>Breaks predictability. Proposed: Confirm Transfer, then Transaction successful.</p></li>
+      <li><span>"Show my last 15 transactions"</span><b>Fifteen rows in a bubble.</b><p>A widget is a quick read. Proposed: 3 rows, an AI insight, "View all" in a bottom sheet.</p></li>
+      <li><span>"Can I afford a new car?"</span><b>A savings goal card at 0%.</b><p>Wrong intent. Proposed: affordability verdict with income, expenses, EMI and "Try a lower EMI".</p></li>
+      <li><span>"Show my current balance"</span><b>A number and a chart, no meaning.</b><p>Answers the question, not the worry. Proposed: change since last week, safe to spend, typical low.</p></li>
+      <li><span>Same round</span><b>"Within budget?", "Where's my money going?", "Am I okay?"</b><p>Charts with no verdict. Dense, numbers without a yes or no.</p></li>
+    </ol>
+  </section>
+
+  <section class="s wrap rv" id="l08">
+    <p class="lbl">08 · A Tuesday night</p>
+    <h2>8:42 pm. Neema remembers the electricity bill is due tomorrow.</h2>
+    <div class="two">
+      <div><p class="lbl">The usual way · 5 steps · 3 worries</p>
+        <ol class="tl"><li><span>8:42</span>A dozen icons and an offer banner. <i>Where was bills again?</i></li><li><span>8:43</span>Payments, bill pay, electricity, a long list. <i>TANESCO or the other one?</i></li><li><span>8:44</span>Types a 10-digit ID from an old bill. <i>One wrong digit and I pay a stranger.</i></li><li><span>8:45</span>Checks amount, waits for OTP. <i>Please don't time out.</i></li><li><span>8:46</span>A small success message. <i>Did it go through?</i></li></ol></div>
+      <div><p class="lbl">With BankGPT · 3 steps · no hunting</p>
+        <ol class="tl"><li><span>8:42</span>Home shows "Electricity bill due tomorrow" with Pay now. <i>Oh good, it remembered.</i></li><li><span>8:42</span>Biller, amount and account pre-filled. <i>That's the right amount.</i></li><li><span>8:43</span>Pay, confirm, "Done! You're all set." <i>Back to dinner.</i></li></ol></div>
+    </div>
+    <figure class="plate"><img src="img/bg-bill.jpg?v=e" width="1352" height="960" alt="Bill payment flow" style="width:min(760px,100%)"><figcaption>Principle: switch between AI and the regular app at any step, without losing progress.</figcaption></figure>
+  </section>
+
+  <section class="s wrap rv" id="l09">
+    <p class="lbl">09 · How every answer is built</p>
+    <h2>Five parts, every time. A fixed structure makes a flexible AI predictable.</h2>
+    <div class="parts">
+      <div><b>A short reply</b><p>"Sure. I can help you pay your electricity bill."</p></div>
+      <div><b>Chips to correct</b><p>Pick the provider first. One tap fixes a wrong guess.</p></div>
+      <div><b>The widget</b><p>Biller, amount, account, one button.</p></div>
+      <div><b>Chips for next</b><p>Receipt, save biller, or undo.</p></div>
+      <div><b>A closing line</b><p>"Done! You're all set."</p></div>
+    </div>
+    <p class="fine" style="font-size:14px">Draws on Don Norman's feedback and error recovery, and Erika Hall's Conversational Design.</p>
+    <div class="rows body" style="margin-top:24px">
+      <div><b>Checked on unseen tasks</b><p>"Send TZS 60,000 to John": change amount or person, confirm, receipt, "Money usually reaches within 30 seconds."</p></div>
+      <div><b></b><p>"Block my card": temporary or permanent, block, "You can unblock this anytime." No new pattern needed.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l10">
+    <p class="lbl">10 · Early wireframes</p>
+    <h2>A flow for each kind of user.</h2>
+    <div class="parts four">
+      <div><b>The explorer</b><p>Chains questions: balance, spending, breakdown.</p></div>
+      <div><b>The repeater</b><p>One screen: ask, see, leave.</p></div>
+      <div><b>The planner</b><p>Tracks goals, wants progress and guidance.</p></div>
+      <div><b>Voice first</b><p>Gets the same widgets as typing.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l11">
+    <p class="lbl">11 · Iteration · Wireframes</p>
+    <h2>Six rounds of grey before any colour.</h2>
+    <figure class="plate"><img src="img/bg-wire.jpg?v=c" width="1170" height="1181" alt="Round 1 wireframes" style="width:min(640px,100%)"><figcaption>Round 1, from our Figma file.</figcaption></figure>
+    <ol class="steps">
+      <li><span>Round 1</span><b>Plain chat, text answers</b><p>The AI asked which of three accounts I meant. It could have answered itself. Next: show the likely account, switcher inside.</p></li>
+      <li><span>Round 2</span><b>Forms inside the chat</b><p>The old form pasted into a chat. Typing 12 digits felt worse. Next: ask only for what's missing, pick payees from cards.</p></li>
+      <li><span>Round 3</span><b>Balance card, one smart line</b><p>"Balance increased by TZS 250,000 this week" was read first. Next: every widget gets an AI Insight line.</p></li>
+      <li><span>Round 4</span><b>Goals and suggested next steps</b><p>Chips removed the blank box. Goals gave a reason to return. Next: chips after every answer, goals as a flow.</p></li>
+      <li><span>Round 5</span><b>Many cards at once</b><p>Asked for a balance, got a dashboard. Next: one widget, one job.</p></li>
+      <li><span>Round 6</span><b>Transfer card with context</b><p>"You transferred to this account 3 times this month" helped spot mistakes. Became Confirm Transfer.</p></li>
+    </ol>
+  </section>
+
+  <section class="s wrap rv" id="l12">
+    <p class="lbl">12 · Iteration · Home</p>
+    <h2>Where should the AI live? Five versions to find out.</h2>
+    <figure class="plate"><img src="img/bg-homes.jpg?v=d" width="2000" height="960" alt="Home versions 1 to 4"></figure>
+    <div class="tags">
+      <div><span>v1 · AI first, tap for classic</span>Dropped: two modes, two apps to learn</div>
+      <div><span>v2 · Branded and calm</span>Dropped: nothing to act on</div>
+      <div><span>v3 · Capability cards</span>Dropped: a menu dressed as a chat</div>
+      <div><span>v4 · Today's priorities</span>Kept: reminders before you ask</div>
+    </div>
+    <figure class="plate"><img src="img/bankgpt-home.jpg?v=d" width="680" height="1381" alt="Final BankGPT home screen" style="width:300px"><figcaption>Final. One screen, no modes. A greeting with purpose, reminder cards, chips above the prompt, "End-to-end encrypted".</figcaption></figure>
+  </section>
+
+  <section class="s wrap rv" id="l13">
+    <p class="lbl">13 · Flows · Advice</p>
+    <h2>Four questions where BankGPT advises, and never acts alone.</h2>
+    <div class="rows body">
+      <div><b>"Am I okay for this month?"</b><p>Status first ("Needs attention"), three numbers, one action: Manage spending.</p></div>
+      <div><b>"Why is my balance low?"</b><p>Name the cause (rent, food), a small trend, "View transactions" to dig deeper.</p></div>
+      <div><b>"Can I afford to save TZS 30,000?"</b><p>Yes, with proof: balance after saving. An encouraging close. "Save now" on the card.</p></div>
+      <div><b>"How much should I save?"</b><p>A suggested amount from income, expenses and buffer. "Set as monthly goal" with auto-save on salary day. Check in anytime: "4 days early at this pace."</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l14">
+    <p class="lbl">14 · Flows · Money moves</p>
+    <h2>Where money moves, every step can be checked and undone.</h2>
+    <div class="rows body">
+      <div><b>"Send TZS 60,000 to Mike"</b><p>Two Mikes: ask, don't guess. Confirm with balance after. Success with receipt. Not saved? Add him in the chat first.</p></div>
+      <div><b>"Pay my electricity bill"</b><p>Provider chips, consumer ID, bill found and pre-filled, paid with receipt, save biller, remind next month.</p></div>
+      <div><b>"Pay rent every Friday"</b><p>Review amount, payee, frequency and end date. "TZS 30,000 will be sent to Joe every Friday until end of May." Edit or cancel anytime.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l15">
+    <p class="lbl">15 · Widget system</p>
+    <h2>Same parts, same order: what it's about, key number, context, insight, one action.</h2>
+    <div class="rows body">
+      <div><b>Account balance</b><p>"Updated at 10:00 AM" answers "is this current?". One big number. Safe to spend and typical low turn "what do I have" into "am I okay". Advice in one sentence.</p></div>
+      <div><b>Confirm transfer</b><p>Source account up front. Amount and recipient side by side. Balance after. One clear yes; changes go in chips.</p></div>
+      <div><b>Spending forecast</b><p>A soft status tag. Three numbers, the risky one in red. The reason in one line. An action that matches the advice.</p></div>
+      <div><b>Also in the system</b><p>Loan review, offer impact, opportunity nudge, monthly statement, beneficiary not found.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l16">
+    <p class="lbl">16 · Stress test</p>
+    <h2>Then we tried to break it with 18 more questions. None needed a new pattern.</h2>
+    <div class="parts four">
+      <div><b>Spending habits · 5</b><p>"Am I spending more in the evenings?"</p></div>
+      <div><b>Can I afford it? · 5</b><p>"A gym at TZS 90,000 a month?"</p></div>
+      <div><b>Balance health · 4</b><p>"Is this my lowest balance this month?"</p></div>
+      <div><b>Budget check · 4</b><p>"Am I close to overspending?"</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l17">
+    <p class="lbl">17 · Where my work goes against the research</p>
+    <h2>I'd rather point these out than have someone find them.</h2>
+    <ol class="steps">
+      <li><span>Nudges for important moments only</span><b>Home shows a bill, KYC and a goal at once.</b><p>Next: one top priority, rest under "See all". Test if people act more.</p></li>
+      <li><span>Never move money without confirming</span><b>"If I get paid, move TZS 150,000" runs later.</b><p>Next: keep the review, add a heads-up before each run.</p></li>
+      <li><span>Voice should keep the task</span><b>No voice handoff mid-task in final screens.</b><p>Next: a voice state per widget, test it mid-payment.</p></li>
+      <li><span>Trust comes from openness</span><b>"AI may make mistakes" became "End-to-end encrypted".</b><p>Next: test both. An honest note may beat a reassuring one.</p></li>
+    </ol>
+  </section>
+
+  <section class="s wrap rv" id="lg">
+    <p class="lbl">18 · When the AI is unsure, wrong, or not in English</p>
+    <h2>The model reads what you mean. The bank supplies every number.</h2>
+    <div class="rows body">
+      <div><b>What the AI does, and what it doesn’t</b><p>The model works out the intent and fills the details: payee, amount, biller. Balances, limits and buttons come from the bank’s data and fixed widgets. A misread can’t invent a balance.</p></div>
+      <div><b>When it isn’t sure</b><p>It asks instead of guessing. Two Mikes get two chips, an unknown biller gets a short list. Nothing that moves money runs without a yes.</p></div>
+      <div><b>When it’s wrong</b><p>Every answer has chips to correct it in one tap, and every transfer has edit and undo inside the widget. Corrections at the confirm step are logged as a safety measure.</p></div>
+      <div><b>When it can’t help</b><p>It says so plainly and opens the regular app screen for that task, with whatever was already filled in.</p></div>
+      <div><b>“What if the customer isn’t fluent in English?”</b><p>The client asked this. My answer: widgets are fixed components, so every label is translated once, into Swahili and English. The assistant detects the language you write or speak in and replies in it. Tap the mic and it transcribes your speech, which helps people who read less. Answers lean on numbers, icons and chips, so there’s less to read. Names and amounts are never translated.<small>Swahili, language detection and voice transcription are in the roadmap after launch. Swahili quality would be tested with native speakers first.</small></p></div>
+      <div><b>How I’d test it</b><p>A set of real prompts for every intent, in both languages, each with a pass rule. Then three measures after launch: corrections at the confirm step, how often it falls back to the regular app, and how often people ask for a person.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l18">
+    <p class="lbl">19 · Loans and the way in</p>
+    <h2>Work that needed a loan officer now happens inside the chat.</h2>
+    <ol class="steps">
+      <li><span>01</span><b>Spots a better rate</b><p>"Uploading a recent payslip may get you a better offer."<small>The demo used an illustrative percentage. A live figure would come from the bank’s credit model.</small></p></li>
+      <li><span>02</span><b>Shows the impact</b><p>Moderate to high approval, 8.5–10.2% down to 7.8–9.2%. Clearly marked as estimates.</p></li>
+      <li><span>03</span><b>Asks for one document</b><p>A recent payslip, with guidelines.</p></li>
+      <li><span>04</span><b>Verifies in the chat</b><p>Progress steps. The application continues automatically.</p></li>
+      <li><span>05–06</span><b>Better offer, then submit</b><p>New terms side by side, picked up where it stopped.</p></li>
+    </ol>
+    <p class="body" style="margin-top:32px">The way in: the bank's app stays as it is. One swipe on "Intelligent mode" opens BankGPT.</p>
+    <div class="cta"><a class="pri" href="bankgpt-prototype.html">Try the prototype: ten tasks, one conversation →</a></div>
+  </section>
+
+  <section class="s wrap rv" id="l19">
+    <p class="lbl">20 · Trade-offs</p>
+    <div class="parts four">
+      <div><b>Safety over speed</b><p>One more tap, fewer mistakes.</p></div>
+      <div><b>Advice over automation</b><p>Stage 4 has to be earned.</p></div>
+      <div><b>Consistency over novelty</b><p>Five parts, even where custom looks nicer.</p></div>
+      <div><b>Fewer nudges</b><p>So the ones that appear get read.</p></div>
+    </div>
+  </section>
+
+  <section class="s wrap rv" id="l20">
+    <p class="lbl">21 · Takeaways and what's next</p>
+    <h2>Live since March 2026. These numbers come from design walkthroughs, not live usage data.</h2>
+    <div class="nums"><div><strong>5 → 3</strong>steps to pay a bill</div><div><strong>4 → 1</strong>minutes for the same task</div><div><strong>0</strong>digits typed for a saved biller</div><div><strong>18 / 18</strong>new questions, no new pattern</div></div>
+    <p class="fine">Based on design walkthroughs of the flows above, not live usage data.</p>
+    <div class="rows body" style="margin-top:32px">
+      <div><b>Iterations matter</b><p>Six wireframe rounds and five homes later, it looks nothing like the start.</p></div>
+      <div><b>Research shapes screens</b><p>Balance checked for reassurance changed what the balance widget shows.</p></div>
+      <div><b>Journeys show friction</b><p>Neema's Tuesday night found problems single screens never showed.</p></div>
+      <div><b>Plain words</b><p>"Safe to spend" beats "available discretionary balance".</p></div>
+      <div><b>Test what exists</b><p>Findings next to early-build screens changed minds faster than slides.</p></div>
+      <div><b>Edge cases are the work</b><p>Two Mikes, an unknown biller, an unsaved landlord. That's where trust is won.</p></div>
+    </div>
+    <div class="parts four" style="margin-top:40px">
+      <div><b>Track: speed</b><p>Question to answer, text vs widget.</p></div>
+      <div><b>Track: return</b><p>Who comes back in 30 days.</p></div>
+      <div><b>Track: safety</b><p>Corrections at the confirm step.</p></div>
+      <div><b>Next</b><p>Text vs widget sessions, recovering from misunderstandings, more card controls.</p></div>
+    </div>
+  </section>
+
+  <div class="wrap endcs"><a class="long" href="bankgpt.html"><span>Back to the short version<small>The 3 minute read.</small></span><i>←</i></a></div>
+  <a class="next wrap" href="onboarding.html"><small>Next project</small><strong>Onboarding →</strong></a>
+<section id="hc-contact" style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(16px,4vw,56px) 150px;box-sizing:border-box;font-family:Manrope,system-ui,sans-serif;text-align:left;border-top:1px solid rgba(128,128,128,.25)">
+<p style="margin:0 0 12px;font-size:13px;opacity:.6">Get in touch</p>
+<h2 style="margin:0 0 28px;font-size:clamp(30px,4.2vw,62px);font-weight:500;letter-spacing:-.04em;line-height:1.05">Let's build something people trust.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="mailto:mail.harini30@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(128,128,128,.4);color:inherit;text-decoration:none;font-size:15px;font-weight:500">mail.harini30@gmail.com <span aria-hidden="true">↗</span></a>
+<a href="https://www.linkedin.com/in/harinir30/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(128,128,128,.4);color:inherit;text-decoration:none;font-size:15px;font-weight:500">LinkedIn <span aria-hidden="true">↗</span></a>
+<a href="https://medium.com/@harinir1730" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(128,128,128,.4);color:inherit;text-decoration:none;font-size:15px;font-weight:500">Medium <span aria-hidden="true">↗</span></a>
+<a href="Harini-Resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(128,128,128,.4);color:inherit;text-decoration:none;font-size:15px;font-weight:500">Resume <span aria-hidden="true">↗</span></a>
+</div></section>
+</main>
+
+<nav class="dock" aria-label="Main">
+  <a class="me" href="index.html" aria-label="Home"><img src="img/harini-avatar2.jpg?v=3" alt="" width="40" height="40"></a>
+  <a href="index.html#work" class="on">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+</nav>
+<script>
+{
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // theme
+  let mode = root.dataset.mode || 'light';
+  try { mode = localStorage.getItem('hero-mode') || mode; } catch (e) {}
+  const sw = $('switch');
+  const apply = m => { mode = m; root.dataset.mode = m; sw.setAttribute('aria-pressed', m === 'dark'); try { localStorage.setItem('hero-mode', m); } catch (e) {} };
+  apply(mode);
+  sw.addEventListener('click', () => {
+    const next = mode === 'dark' ? 'light' : 'dark';
+    if (reduce) return apply(next);
+    // circular wipe in the next theme's colour, then swap
+    const r = sw.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const w = document.createElement('div');
+    w.className = 'wipe'; w.style.background = next === 'dark' ? '#0a0a0a' : '#f5f5f5';
+    document.body.appendChild(w);
+    const anim = w.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+    const done = () => { apply(next); w.animate({ opacity: [1, 0] }, { duration: 350, fill: 'forwards' }).onfinish = () => w.remove(); };
+    anim.onfinish = done;
+    setTimeout(() => { if (mode !== next) done(); }, 900);
+  });
+
+  // clock
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kolkata' });
+  const tick = () => $('clock').textContent = fmt.format(new Date());
+  tick(); setInterval(tick, 1000);
+
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .1 });
+  document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+  document.body.classList.add('go');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full story · Safe to Spend case study · Harini</title>
+<meta name="claude:search" content="A product design case study for an AI banking assistant that answers with interactive widgets instead of paragraphs. Black and white editorial layout with large type, research findings, phone mock-ups of chat flows and a light and dark toggle.">
+<script>{let m;try{m=localStorage.getItem('hero-mode')}catch(e){}document.documentElement.dataset.mode=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff3d2e;--ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.16,1,.3,1)}
+html[data-mode=light]{color-scheme:light;--bg:#f5f5f5;--ink:#0a0a0a;--mute:#737373;--line:#dcdcdc;--card:#ebebeb;--dock:rgba(255,255,255,.78);--hov:#ffffff;--shadow:rgba(0,0,0,.12)}
+html[data-mode=dark]{color-scheme:dark;--bg:#0a0a0a;--ink:#f5f5f5;--mute:#8f8f8f;--line:#262626;--card:#161616;--dock:rgba(28,28,28,.72);--hov:#2e2e2e;--shadow:rgba(0,0,0,.5)}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:6px}
+.wrap{padding-inline:clamp(16px,2.4vw,32px)}
+
+/* top bar */
+header{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.time{display:flex;gap:22px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.time span+span{color:var(--mute)}
+.switch{width:46px;height:24px;border-radius:99px;background:var(--ink);border:0;position:relative;cursor:pointer;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--bg);transition:transform .5s var(--ease)}
+:root[data-mode=dark] .switch::after{transform:translateX(22px)}
+.mail{justify-self:end;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 16px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:500;cursor:pointer;background:transparent;transition:border-color .3s}
+.mail:hover{border-color:var(--ink)}
+.mail i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;font-size:11px}
+
+/* floating pill nav */
+.dock{position:fixed;left:50%;bottom:22px;z-index:30;transform:translate(-50%,120px);display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:var(--dock);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.go .dock{transform:translate(-50%,0);transition:transform 1s 1s var(--out)}
+.dock .me{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.dock a{height:36px;display:flex;align-items:center;padding:0 16px;border-radius:99px;font-size:14px;font-weight:500;transition:background .3s}
+.dock a:hover,.dock a.on{background:var(--hov)}
+
+.list{padding-block:clamp(50px,8vw,110px)}
+.list a{display:grid;grid-template-columns:1fr auto;gap:16px;padding:22px 0;border-top:1px solid var(--line);font-size:clamp(26px,4vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1.05;transition:padding .5s var(--out)}
+.list a:last-of-type{border-bottom:1px solid var(--line)}
+.list a small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--mute);align-self:center;text-align:right}
+.list a:hover{padding-left:16px}
+.note{font-size:12px;color:var(--mute);margin-top:18px}
+
+
+.wrap{padding-inline:clamp(16px,4vw,56px)}
+main{max-width:1280px;margin:0 auto}
+.top{padding-top:clamp(120px,16vw,200px);padding-bottom:clamp(40px,6vw,80px)}
+.back{font-size:13px;color:var(--mute);display:inline-block;margin-bottom:28px}
+.back:hover{color:var(--ink)}
+h1{margin:0;font-size:clamp(64px,12vw,190px);font-weight:600;letter-spacing:-.055em;line-height:.88}
+.lede{font-size:clamp(22px,2.6vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.15;max-width:24ch;margin:28px 0 0}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,80px);padding-top:20px;border-top:1px solid var(--line)}
+.meta b{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.meta span{font-size:15px}
+.fine{font-size:12px;color:var(--mute);margin-top:22px}
+section.s{padding-block:clamp(60px,9vw,120px);border-top:1px solid var(--line)}
+.lbl{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 18px}
+h2{margin:0 0 clamp(24px,4vw,48px);font-size:clamp(30px,4.2vw,62px);font-weight:500;letter-spacing:-.04em;line-height:1.03;max-width:22ch}
+p{max-width:62ch}
+.body{font-size:clamp(16px,1.25vw,18px)}
+.tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tldr div{background:var(--bg);padding:clamp(20px,2.4vw,32px)}
+.tldr b{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-bottom:10px}
+.tldr p{margin:0;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px)}
+.rows>div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows b{font-weight:600}
+.rows p{margin:0}
+.rows small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
+.stat{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;margin:40px 0;padding:32px;border-radius:20px;background:var(--card)}
+.stat strong{font-size:clamp(80px,12vw,180px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+.stat p{margin:0;font-size:18px;max-width:40ch}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cmp>div{border-radius:20px;padding:28px;background:var(--card)}
+.cmp .t{font-size:15px;color:var(--mute);line-height:1.6}
+.cmp .t mark{background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--or)}
+.stage{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;flex-wrap:wrap;padding:clamp(28px,5vw,64px) 16px;border-radius:24px;background:var(--card);margin:32px 0}
+.stage figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.stage figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:26ch}
+.ph{width:270px;border-radius:32px;padding:22px 16px;background:var(--bg);box-shadow:0 24px 60px var(--shadow),inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px;font-size:12.5px}
+.ph .me{align-self:flex-end;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:16px 16px 4px 16px;max-width:85%}
+.ph .ai{color:var(--ink);max-width:90%}
+.w{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px}
+.w small{color:var(--mute);font-size:11.5px}
+.w strong{font-size:22px;letter-spacing:-.03em;font-weight:600}
+.w .r{display:flex;justify-content:space-between;gap:8px;font-size:12px}.w .r span:first-child{color:var(--mute)}
+.w .ins{font-size:11.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.w .ins b{color:var(--ink);font-weight:600}
+.btn{display:block;text-align:center;padding:10px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips i{font-style:normal;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+.ask{border:1px solid var(--line);border-radius:99px;padding:9px 12px;color:var(--mute);font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);align-self:flex-start}
+.tag.or{border-color:var(--or);color:var(--or)}
+.parts{counter-reset:p;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.parts div{border-top:2px solid var(--ink);padding-top:14px}
+.parts div::before{counter-increment:p;content:"0" counter(p);font-size:12px;color:var(--mute);display:block;margin-bottom:8px}
+.parts b{display:block;margin-bottom:6px}.parts p{margin:0;font-size:14px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps span{color:var(--mute);font-size:13px}.steps b{font-weight:600}.steps p{margin:0;color:var(--mute)}
+.voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.voice div{padding:24px;border-radius:20px;border:1px solid var(--line)}
+.voice q{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:10px;quotes:"\201C" "\201D"}
+.voice p{margin:0;color:var(--mute);font-size:14px}
+.shot{width:290px;border-radius:36px;padding:8px;background:#0a0a0a;box-shadow:0 30px 80px var(--shadow)}.shot img{display:block;width:100%;height:auto;border-radius:28px}
+html[data-mode=dark] .shot{background:#262626;box-shadow:0 0 0 1px #3a3a3a,0 30px 80px rgba(0,0,0,.6)}
+html[data-mode=dark] .ph{background:#0f0f0f;box-shadow:0 0 0 1px #333,0 30px 80px rgba(0,0,0,.6)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.cta a{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:99px;font-weight:500;font-size:14px;border:1px solid var(--line)}.cta a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin-top:8px}
+.proc a{position:relative;padding:18px 14px 0 0;border-top:2px solid var(--line);font-size:14px;font-weight:500;transition:border-color .3s}
+.proc a:hover{border-color:var(--ink)}
+.proc a::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.proc small{display:block;color:var(--mute);font-weight:400;font-size:12.5px;margin-top:4px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:14px}
+.board>*{background:var(--bg);padding:16px}
+.board .h{font-size:12px;color:var(--mute);font-weight:500;background:var(--card)}
+.board .d{font-weight:600}
+.lad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+.lad div{padding:18px;border-radius:16px;border:1px solid var(--line);font-size:14px}
+.lad div.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lad b{display:block;font-size:12px;opacity:.6;font-weight:500;margin-bottom:6px}
+@media(max-width:820px){.proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.board{grid-template-columns:1fr 1fr}.lad{grid-template-columns:1fr 1fr}}
+.next{display:block;padding-block:clamp(60px,9vw,120px);border-top:1px solid var(--line)}
+.next small{display:block;color:var(--mute);font-size:13px;margin-bottom:10px}
+.next strong{font-size:clamp(48px,9vw,140px);font-weight:600;letter-spacing:-.055em;line-height:.9;transition:letter-spacing .8s var(--out)}
+.next:hover strong{letter-spacing:-.035em}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--out),transform 1s var(--out)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.meta,.tldr{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.cmp,.voice{grid-template-columns:1fr}.rows>div,.steps li{grid-template-columns:1fr;gap:6px}.parts{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.wipe{position:fixed;inset:0;z-index:90;pointer-events:none}
+.plate{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:clamp(20px,4vw,56px);border-radius:24px;background:#f5f5f5;margin:32px 0}
+.plate figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.plate img{display:block;max-width:100%;height:auto}
+.plate figcaption{font-size:13px;color:#737373;text-align:center;max-width:34ch}
+html[data-mode=dark] .plate{box-shadow:0 0 0 1px #262626}
+figure.plate{flex-direction:column;align-items:center}
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.tags div{border-top:1px solid var(--line);padding-top:12px;font-size:14px}.tags span{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.long{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:32px;padding:22px 24px 22px 28px;border-radius:20px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;max-width:640px;border:0}
+.long small{display:block;font-weight:400;font-size:13px;opacity:.65;margin-top:4px;letter-spacing:0}
+.long i{width:48px;height:48px;border-radius:50%;background:var(--or);color:#0a0a0a;display:grid;place-items:center;font-style:normal;flex:none;transition:transform .4s var(--out)}
+.long:hover i{transform:translateX(6px)}
+@media(max-width:820px){.tags{grid-template-columns:1fr 1fr}}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px 0}.toc a{font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mute);text-decoration:none}.toc a:hover{color:var(--ink);border-color:var(--ink)}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.dec>div{padding:28px;border-radius:20px;background:var(--card)}.dec>div.on{outline:2px solid var(--ink)}.dec span{font-size:12px;color:var(--mute)}.dec b{display:block;font-size:20px;letter-spacing:-.02em;margin:10px 0 14px}.dec p{margin:0 0 8px;font-size:14px;color:var(--mute)}.dec i{font-style:normal;color:var(--ink);margin-right:6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px 0}.nums div{font-size:14px;color:var(--mute)}.nums strong{display:block;font-size:clamp(36px,5vw,64px);font-weight:600;letter-spacing:-.05em;color:var(--ink);line-height:1;margin-bottom:8px}
+h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:48px 0 8px}
+.parts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tl{list-style:none;margin:0;padding:0}.tl li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}.tl span{display:inline-block;width:52px;color:var(--mute);font-size:13px}.tl i{display:block;color:var(--mute);margin:4px 0 0 52px}
+.rows b small{display:block;font-weight:400}
+@media(max-width:820px){.dec,.nums,.parts.four{grid-template-columns:1fr 1fr}}
+.rcpt{max-width:520px;margin:0 auto;padding:32px;border-radius:24px;background:var(--card);font-variant-numeric:tabular-nums}
+.rcpt div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:17px}.rcpt span{color:var(--mute)}
+.rcpt .tot{border:0;padding-top:20px;align-items:baseline}.rcpt .tot span{color:var(--ink);font-weight:600}.rcpt .tot b{font-size:clamp(40px,6vw,72px);letter-spacing:-.05em;font-weight:600}
+.rcpt .tot b::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--or);margin-left:10px;vertical-align:middle}
+.ba{display:grid;gap:24px}.ba>div{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:28px;border-radius:24px;border:1px solid var(--line)}
+.ba>div>.lbl{grid-column:1/-1;margin:0}.ba>div>p:last-child{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}.ba>div>span{font-size:24px;color:var(--mute)}
+.mini{border-radius:18px;padding:20px;min-height:150px;display:flex;flex-direction:column;gap:6px;font-size:13px}.mini small{font-size:11px;letter-spacing:.04em;opacity:.7}
+.mini strong{font-size:34px;letter-spacing:-.04em;font-weight:600;line-height:1}.mini u{text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-size:12px;color:var(--mute)}
+.mini.old{background:var(--card);color:var(--mute)}.mini.new{background:#0a0a0a;color:#f5f5f5}
+html[data-mode=dark] .mini.new{background:#f5f5f5;color:#0a0a0a}
+.mini i{display:block;height:6px;border-radius:9px;background:rgba(128,128,128,.35);margin:6px 0}.mini i em{display:block;height:100%;border-radius:9px;background:var(--or)}
+.tags.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.sw div{aspect-ratio:1;border-radius:16px;padding:16px;display:flex;align-items:flex-end;font-size:12px;line-height:1.4}
+@media(max-width:820px){.ba>div{grid-template-columns:1fr}.ba>div>span{transform:rotate(90deg);justify-self:center}.tags.five,.sw{grid-template-columns:1fr 1fr}}
+
+/* v3 overrides: calmer CTAs, readable small type */
+.lbl{font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.01em;margin-bottom:20px}
+.fine{font-size:14px}
+.meta b,.tldr b,.board .h,.lad b,.dec span,.tags span,.proc small{font-size:14px}
+.rows small,.parts p,.nums div,.tl span,.toc a{font-size:15px}
+.plate figcaption,.stage figcaption{font-size:15px;color:#555;max-width:44ch;line-height:1.5}
+.stage figcaption{color:var(--mute)}
+.mini small{font-size:12px}
+.cta a{font-size:15px}
+.cta a.sec{border:0;padding:0 6px;gap:10px;height:46px;color:var(--ink)}
+.cta a.sec span{border-bottom:1px solid var(--line);padding-bottom:3px;transition:border-color .3s}
+.cta a.sec:hover span{border-color:var(--ink)}
+.cta a.sec i{font-style:normal;transition:transform .4s var(--out)}.cta a.sec:hover i{transform:translateX(4px)}
+.long{display:inline-flex;align-items:baseline;gap:14px;margin:8px 0 0;padding:0;background:none;color:var(--ink);border:0;border-radius:0;max-width:none;font-size:clamp(22px,2.4vw,32px);font-weight:500;letter-spacing:-.03em;text-decoration:none}
+.long span{border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .3s}.long:hover span{border-color:var(--ink)}
+.long small{display:block;font-size:15px;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:10px;border:0}
+.long i{width:auto;height:auto;background:none;color:var(--or);display:inline;font-style:normal;transition:transform .4s var(--out)}
+.long:hover i{transform:translateX(6px)}
+.endcs{padding-block:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line);margin-top:clamp(48px,8vw,96px)}
+.backpill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:99px;background:var(--dock);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);font-size:14px;font-weight:500;justify-self:start;color:var(--ink);text-decoration:none;transition:background .3s}
+.backpill:hover{background:var(--hov)}
+
+/* v4 dock + dark cards */
+.dock{background:var(--ink);color:var(--bg);box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 0 1px rgba(128,128,128,.25)}
+.dock a:hover,.dock a.on{background:rgba(128,128,128,.28)}
+.dock a.me{width:40px;height:40px;padding:0;border-radius:50%;overflow:hidden;background:var(--bg)}
+.dock a.me img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)}
+.dock a.me:hover{box-shadow:0 0 0 2px var(--or)}
+html[data-mode=dark]{--card:#1c1c1c}
+
+/* colour photos */
+.meph img,.dock a.me img,.fav{filter:none!important}
+.hl{color:var(--or)}
+/*toc-list*//*toc-nav*/.toc{position:relative;background:var(--card,rgba(128,128,128,.06));border:1px solid var(--line);border-radius:20px;padding:56px 28px 14px!important;margin:24px clamp(16px,4vw,56px) 0}.toc::before{content:"Jump to a chapter";position:absolute;top:22px;left:28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.toc a{position:relative;padding:13px 30px 13px 0!important;transition:color .2s}.toc a::after{content:"\2193";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--mute);transition:transform .2s,color .2s}.toc a:hover::after{color:#ff3d2e;transform:translateY(-30%)}.toc a:focus-visible{outline:2px solid #ff3d2e;outline-offset:2px}.toc{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 32px!important;padding-block:8px 0}.toc a{display:flex!important;gap:14px;align-items:baseline;font-size:15px!important;padding:13px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;color:var(--ink)!important;text-decoration:none}.toc a span{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;min-width:22px}.toc a:hover{color:#ff3d2e!important}.toc a:hover span{color:#ff3d2e}</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="backpill" href="index.html#work"><span aria-hidden="true">←</span> Back to portfolio</a><span id="clock" hidden></span>
+  <button class="switch" id="switch" type="button" aria-label="Dark mode" aria-pressed="false"></button>
+  <a class="mail" href="index.html#contact"><span class="t">Say hello</span><i aria-hidden="true">→</i></a>
+</header>
+<main>
+  <div class="top wrap">
+    <a class="back" href="safe-to-spend.html">← Short version</a>
+    <h1>Safe to Spend</h1>
+    <p class="lede">The full story. One question, five ideas, the wrong first pick, and five versions of home.</p>
+    <div class="meta">
+      <div><b>My role</b><span>Lead UI/UX Designer, concept to V05</span></div>
+      <div><b>What</b><span>A concept module for Techurate’s TigiOS (now ABX), a platform used by 40+ financial institutions in 20+ countries</span></div>
+      <div><b>Status</b><span>Concept · demoed to a bank client, not launched</span></div>
+      <div><b>Constraints</b><span>Limited dev budget, a cautious client</span></div>
+    </div>
+    <div class="cta"><a class="pri" href="safe-to-spend-prototype.html">Try the prototype →</a></div>
+    <p class="fine">Screens are redrawn and renamed. Tara is the persona the story follows. She’s set in India; the product works in any currency. Screens use the ABX default theme (graphite, paper and ABX blue), which each bank swaps for its own brand colour.</p>
+  </div>
+  <nav class="wrap toc" aria-label="Jump to a chapter"><a href="#t1"><span>01</span>The journey</a><a href="#t2"><span>02</span>Wrong first answer</a><a href="#tl"><span>03</span>Landscape</a><a href="#t3"><span>04</span>The problem</a><a href="#t4"><span>05</span>What it does</a><a href="#t5"><span>06</span>Five versions</a><a href="#t6"><span>07</span>The decisions</a><a href="#t7"><span>08</span>Prototype</a><a href="#t8"><span>09</span>Testing</a><a href="#tm"><span>10</span>Missing moments</a><a href="#t9"><span>11</span>The look</a><a href="#t10"><span>12</span>What's next</a></nav>
+  <section class="s wrap rv">
+    <p class="lbl">The ask</p>
+    <div class="rows body">
+      <div><b>The ask</b><p>A balance shows what you have, not what's promised to bills, EMIs and goals. Answer "what can I actually spend?" in seconds, not six minutes.</p></div>
+      <div><b>Who it's for</b><p>Salaried customers paying bills, EMIs and goals from one account.</p></div>
+      <div><b>What it is</b><p>A concept designed at Techurate for its TigiOS banking platform, built to run inside a bank's app or as a standalone app. Demoed to a bank client, not launched.</p></div>
+      <div><b>How I'd know it worked</b><p>Budgets set up, breakdown opens, and acting on safe to spend instead of checking the balance.</p></div>
+      <div><b>How I used AI</b><p>To rebuild the designs as the working prototype, draft insight copy, and critique each version.</p></div>
+    </div>
+  </section>
+  <section class="s wrap rv" id="t1">
+    <p class="lbl">01 · The journey</p>
+    <h2>Six apps and five minutes to answer one question: can Tara book a ₹9,000 flight?</h2>
+    <ol class="steps">
+      <li><span>0:00 · Bank app</span><b>Balance ₹31,000.</b><p>"Sounds fine, but it never is." It includes rent.</p></li>
+      <li><span>0:40 · Statement</span><b>Scrolls back for recurring debits.</b><p>Looking for the future in the past.</p></li>
+      <li><span>1:45 · Card app</span><b>"Four thousand something?"</b><p>Second app, one bill out of five.</p></li>
+      <li><span>2:30 · Calculator</span><b>Subtracts from memory. Gets ₹24,200.</b><p>Peak friction: doing the bank's maths.</p></li>
+      <li><span>3:20 · Bills</span><b>"Sixteen hundred? Two thousand?"</b><p>Guessed, rounded down.</p></li>
+      <li><span>5:10 · WhatsApp</span><b>Texts a friend, books it anyway.</b><p>Confidence came from a person, not the app.</p></li>
+    </ol>
+    <p class="body" style="margin-top:24px">Steps 2 to 5 only exist because the app talks about the past. Tara was asking about next week.</p>
+  </section>
+  <section class="s wrap rv" id="t2">
+    <p class="lbl">02 · My first answer was wrong</p>
+    <h2>Five ideas. I picked the obvious one, built it properly, and threw it out.</h2>
+    <div class="board" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+      <span class="h">Spending analytics</span><span class="h">Bill reminders</span><span class="h">Envelopes</span><span class="h">AI assistant</span><span class="h">Spendable number</span>
+      <span>Explains last month. She asked about next week.</span><span>Stops you forgetting. Doesn't say what's free.</span><span>Setup cost. Dropped by week 3.</span><span>Only helps if you ask.</span><span class="d">One forward number, maths on show. Kept.</span>
+    </div>
+    <div class="dec" style="margin-top:32px"><div><span>Try 01 · dropped</span><b>"People overspend because they can't see where money went."</b><p>Eight analytics screens. Every tester left the screen to work out what was still due.</p></div><div class="on"><span>Try 02 · kept</span><b>"People overspend because nothing tells them what's already promised."</b><p>Analytics moved to its own screen, where looking back belongs.</p></div></div>
+  </section>
+  <section class="s wrap rv" id="tl">
+    <p class="lbl">03 · Others have tried this</p>
+    <h2>The idea isn’t new. Where the proof sits is.</h2>
+    <div class="rows body">
+      <div><b>Simple</b><p>A US neobank that put a “Safe-to-Spend” number on home. It closed in 2021.<small>Showed the number. The maths sat a few taps away.</small></p></div>
+      <div><b>Monzo</b><p>Shows what’s left to spend until payday, and lets you move bills into pots.<small>Works best once you’ve set up pots yourself.</small></p></div>
+      <div><b>PocketGuard</b><p>A budgeting app that shows what’s “in my pocket” after bills and goals.<small>A separate app that needs your bank account linked.</small></p></div>
+      <div><b>Cleo</b><p>An AI chat assistant that answers “can I afford this?”<small>Only helps if you think to ask.</small></p></div>
+      <div><b>Safe to Spend</b><p>The split between free and committed money sits on the same card as the number, and two things that need you are ranked below it. It’s built into the bank’s own platform, so there’s no account linking and no setup before you get an answer.</p></div>
+    </div>
+  </section>
+  <section class="s wrap rv" id="t3">
+    <p class="lbl">04 · The problem</p>
+    <h2>The balance is a fact. The decision needs a different number.</h2>
+    <div class="parts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>The gap</b><p>What you hold and what you can spend are different numbers. Apps show the first.</p></div><div><b>The cost</b><p>Five figures, five dates, redone at a checkout from memory.</p></div><div><b>The fallout</b><p>People open the app on salary day and when money runs low.</p></div></div>
+    <p class="body" style="margin-top:32px"><b>How might we</b> show a spendable number people trust enough to act on, without hiding how you got it?</p>
+  </section>
+  <section class="s wrap rv" id="t4">
+    <p class="lbl">05 · What it does</p>
+    <div class="rcpt">
+      <div><span>Balance</span><b>₹50,000</b></div><div><span>− Rent</span><b>₹15,000</b></div><div><span>− Loan EMI</span><b>₹6,000</b></div><div><span>− Credit card</span><b>₹4,800</b></div><div><span>− Utilities</span><b>₹1,600</b></div><div><span>− Subscriptions</span><b>₹1,200</b></div>
+      <div class="tot"><span>Safe to spend</span><b>₹21,400</b></div>
+    </div>
+    <div class="parts" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px"><div><b>Leads with what you can spend</b><p>The committed part sits right next to it.</p></div><div><b>Shows its working</b><p>Every figure opens into its receipt. Switch commitments off to see their weight.</p></div><div><b>Ranks, doesn't notify</b><p>Two things need you today, each with a reason.</p></div></div>
+  </section>
+  <section class="s wrap rv" id="t5">
+    <p class="lbl">06 · Five home screens</p>
+    <h2>Each wireframe had to name the metric it would move.</h2>
+    <figure class="plate"><img src="img/ss-versions.jpg?v=c" width="2000" height="828" alt="V01 to V05"></figure>
+    <ol class="steps">
+      <li><span>V01 · Budget tracker</span><b>Envelopes typed by hand. Metric: budgets set up.</b><p>Dropped: asked for work before giving anything back.</p></li>
+      <li><span>V02 · Bank-like</span><b>Safe to spend as a subtitle. Metric: number noticed.</b><p>Dropped: nobody read it.</p></li>
+      <li><span>V03 · Promise of proof</span><b>Number first, breakdown one tap away. Metric: trust.</b><p>Dropped: people trusted it less. A link isn't proof.</p></li>
+      <li><span>V04 · Too much</span><b>Everything stacked, three screens tall. Metric: scroll depth.</b><p>Dropped: 0 of 7 scrolled.</p></li>
+      <li><span>V05 · One job</span><b>Proof shares the card. Nothing scrolls. Metric: time to answer.</b><p>Kept.</p></li>
+    </ol>
+  </section>
+  <section class="s wrap rv" id="t6">
+    <p class="lbl">07 · The decisions that moved it</p>
+    <div class="ba">
+      <div><p class="lbl">01 · Proof inside the card</p><div class="mini old"><small>Safe to spend</small><strong>₹21,400</strong><u>View breakdown →</u></div><span>→</span><div class="mini new"><small>SAFE TO SPEND</small><strong>₹21,400</strong><i><em style="width:43%"></em></i><small>₹28,600 committed · of ₹50,000</small></div><p>Promising transparency isn't transparency. Cost: the split must be right at a glance.</p></div>
+      <div><p class="lbl">02 · Rank two, not twelve</p><div class="mini old"><small>Notifications · 12</small><u>Card statement is ready</u><u>₹43 cashback credited</u><u>Offer: 10% off fuel</u></div><span>→</span><div class="mini new"><small>2 THINGS NEED YOU</small><b>Credit card · ₹4,800</b><small>Due tomorrow</small><b>Electricity · ~₹1,600</b><small>An estimate</small></div><p>Hiding things is only a feature if each one has a reason. Cost: a wrong ranking fails louder.</p></div>
+      <div><p class="lbl">03 · Nothing scrolls</p><div class="mini old"><small>Mascot · Goals · Portfolio · Where it went</small><u>↓ two more screens</u></div><span>→</span><div class="mini new"><small>SAFE TO SPEND</small><strong>₹21,400</strong><small>2 things need you · Next out</small><small>screen ends here</small></div><p>Nothing was deleted. Goals, portfolio and spending got their own tabs. Cost: more navigation.</p></div>
+    </div>
+  </section>
+  <section class="s wrap rv" id="t7">
+    <p class="lbl">08 · A working bank, not a click-through</p>
+    <h2>Pay a bill and every screen updates from the same model.</h2>
+    <div class="board">
+      <span class="h">I did this</span><span class="h">Expected</span><span class="h">And</span><span class="h">Note</span>
+      <span>Pay the ₹4,800 card bill</span><span>Balance ₹50,000 → ₹45,200</span><span>Safe to spend stays ₹21,400</span><span class="d">It was already set aside</span>
+      <span>What-if: switch the EMI off</span><span>₹21,400 → ₹27,400</span><span>Resets on leaving</span><span class="d">2 of 7 thought it saved</span>
+      <span>Open a fixed deposit</span><span>Shows in Deposits</span><span>Never counts to safe to spend</span><span class="d">Locked money stays out</span>
+      <span>Read every screen after paying</span><span>Same number everywhere</span><span>3 wording mismatches</span><span class="d">Logged and fixed</span>
+    </div>
+    <div class="cta"><a class="pri" href="safe-to-spend-prototype.html">Try the prototype →</a></div>
+  </section>
+  <section class="s wrap rv" id="t8">
+    <p class="lbl">09 · Testing</p>
+    <h2>Seven people walked the V04 build on their own.</h2>
+    <div class="nums"><div><strong>5/7</strong>asked how it was calculated → split bar on the card</div><div><strong>7/7</strong>read safe to spend as the main number → it stays the hero</div><div><strong>0/7</strong>scrolled the home → kill the scroll</div><div><strong>2/7</strong>thought what-if would save → reset on exit</div></div>
+    <p class="fine">Testers came from our internal QA team and the client bank's testing team. Directional only.</p>
+    <div class="rows body" style="margin-top:32px"><div><b>Show the maths or don't show the number</b><p>A calculated figure is trusted as far as it can be checked.</p></div><div><b>Recognition over recall</b><p>Five commitments and five dates is more than anyone holds in their head.</p></div><div><b>Tesler's law</b><p>Someone has to do the subtraction. Better the product, once, properly.</p></div></div>
+  </section>
+  <section class="s wrap rv" id="tm">
+    <p class="lbl">10 · The two moments I hadn’t designed</p>
+    <h2>A number people act on has to own its mistakes.</h2>
+    <div class="ba">
+      <div><p class="lbl">01 · The maths was wrong</p><div class="mini old"><small>Electricity bill arrived</small><strong>₹2,300</strong><u>Estimated ₹1,600</u></div><span>→</span><div class="mini new"><small>SAFE TO SPEND · UPDATED</small><strong>₹20,700</strong><small>Down ₹700. Your electricity bill was higher than we estimated.</small><b>Use last month’s bill next time?</b></div><p>Say what changed, why, and how to stop it happening again. Never quietly change the number.</p></div>
+      <div><p class="lbl">02 · Income that isn’t a salary</p><div class="mini old"><small>Freelance income</small><u>₹18,000 on the 3rd</u><u>₹6,500 on the 19th</u><u>Nothing yet this month</u></div><span>→</span><div class="mini new"><small>SAFE TO SPEND · UNTIL NEXT PAYMENT</small><strong>₹6,200</strong><i><em style="width:30%"></em></i><small>Based on money you have now, not money you expect.</small></div><p>With uneven income, count only what has arrived. Expected money shows as a separate line, never inside the number.</p></div>
+    </div>
+    <p class="body" style="margin-top:24px">Accessibility, as designed: white on ABX blue at 4.9:1, blue only as a fill on dark cards, the number keeps its layout at 200% text size, and a screen reader hears “Safe to spend, ₹21,400, of ₹50,000” before the breakdown.</p>
+  </section>
+  <section class="s wrap rv" id="t9">
+    <p class="lbl">11 · The look</p>
+    <h2>A bank should feel calm, not cheerful.</h2>
+    <div class="sw"><div style="background:#0E0E0E;color:#fff">Graphite<br>#0E0E0E</div><div style="background:#1864FC;color:#fff">ABX blue<br>#1864FC</div><div style="background:#6B6B68;color:#fff">Grey<br>#6B6B68</div><div style="background:#F4F4F2;color:#0E0E0E">Paper<br>#F4F4F2</div><div style="background:#8A4B08;color:#fff">Amber<br>#8A4B08</div></div>
+    <p class="body" style="margin-top:24px">The first palette used a neon lime that failed on white at 1.3:1. I moved Safe to Spend onto ABX blue, the same theme as BankGPT and Onboarding, because all three are built for one white-label platform. White text on ABX blue is 4.9:1, which passes WCAG AA; on dark cards, blue only marks the meter, never small text. A bank swaps the blue for its own brand colour, and the contrast rules stay.</p>
+  </section>
+  <section class="s wrap rv" id="t10">
+    <p class="lbl">12 · What's next</p>
+    <div class="rows body"><div><b>Do people trust an estimate?</b><p>Moderated tests with 6 to 8 salaried users. Same task: "Can you book a ₹9,000 flight this week?"</p></div><div><b>What if the maths is wrong?</b><p>Designed above. Next: test whether people still trust the number after it changes.</p></div><div><b>Does it work for everyone?</b><p>Screen readers, larger text, contrast, local-language copy.</p></div><div><b>Features</b><p>A weekly recap, home screen widgets, shared household money, subscription clean-up, planning for big months.</p></div><div><b>Next time</b><p>Test with users before the client review. Design the wrong-maths moment in V01.</p></div></div>
+  </section>
+  <div class="wrap endcs"><a class="long" href="safe-to-spend.html"><span>Back to the short version<small>The 3 minute read.</small></span><i>←</i></a></div>
+  <a class="next wrap" href="infinight.html"><small>Next project</small><strong>Infinight →</strong></a>
+<section id="hc-contact" style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(16px,4vw,56px) 150px;box-sizing:border-box;font-family:Manrope,system-ui,sans-serif;text-align:left;border-top:1px solid rgba(128,128,128,.25)">
+<p style="margin:0 0 12px;font-size:13px;opacity:.6">Get in touch</p>
+<h2 style="margin:0 0 28px;font-size:clamp(30px,4.2vw,62px);font-weight:500;letter-spacing:-.04em;line-height:1.05">Let's build something people trust.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="mailto:mail.harini30@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(128,128,128,.4);color:inherit;text-decoration:none;font-size:15px;font-weight:500">mail.harini30@gmail.com <span aria-hidden="true">↗</span></a>
+<a href="https://www.linkedin.com/in/harinir30/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(128,128,128,.4);color:inherit;text-decoration:none;font-size:15px;font-weight:500">LinkedIn <span aria-hidden="true">↗</span></a>
+<a href="https://medium.com/@harinir1730" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(128,128,128,.4);color:inherit;text-decoration:none;font-size:15px;font-weight:500">Medium <span aria-hidden="true">↗</span></a>
+<a href="Harini-Resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(128,128,128,.4);color:inherit;text-decoration:none;font-size:15px;font-weight:500">Resume <span aria-hidden="true">↗</span></a>
+</div></section>
+</main>
+
+<nav class="dock" aria-label="Main">
+  <a class="me" href="index.html" aria-label="Home"><img src="img/harini-avatar2.jpg?v=3" alt="" width="40" height="40"></a>
+  <a href="index.html#work" class="on">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+</nav>
+<script>
+{
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // theme
+  let mode = root.dataset.mode || 'light';
+  try { mode = localStorage.getItem('hero-mode') || mode; } catch (e) {}
+  const sw = $('switch');
+  const apply = m => { mode = m; root.dataset.mode = m; sw.setAttribute('aria-pressed', m === 'dark'); try { localStorage.setItem('hero-mode', m); } catch (e) {} };
+  apply(mode);
+  sw.addEventListener('click', () => {
+    const next = mode === 'dark' ? 'light' : 'dark';
+    if (reduce) return apply(next);
+    // circular wipe in the next theme's colour, then swap
+    const r = sw.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const w = document.createElement('div');
+    w.className = 'wipe'; w.style.background = next === 'dark' ? '#0a0a0a' : '#f5f5f5';
+    document.body.appendChild(w);
+    const anim = w.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+    const done = () => { apply(next); w.animate({ opacity: [1, 0] }, { duration: 350, fill: 'forwards' }).onfinish = () => w.remove(); };
+    anim.onfinish = done;
+    setTimeout(() => { if (mode !== next) done(); }, 900);
+  });
+
+  // clock
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kolkata' });
+  const tick = () => $('clock').textContent = fmt.format(new Date());
+  tick(); setInterval(tick, 1000);
+
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .1 });
+  document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+  document.body.classList.add('go');
+}
+</script>
+</body>
+</html>
