@@ -3126,7 +3126,7 @@ function setup(){
  var mode=C.dark?'dark':'light';document.documentElement.setAttribute('data-np',mode);
  // header
  var hd=document.createElement('div');hd.id='np-head';hd.innerHTML='<a href="index.html#work"><span aria-hidden="true">\u2190</span> Back to portfolio</a><a href="index.html#contact">Say hello <i aria-hidden="true">\u2192</i></a>';document.body.appendChild(hd);
- var dk=document.createElement('nav');dk.id='np-dock';dk.setAttribute('aria-label','Main');dk.innerHTML='<a class="me" href="index.html" aria-label="Home"><img src="img/harini-avatar2.jpg?v=3" alt=""></a><a href="index.html#work" class="on">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>';document.body.appendChild(dk);
+ var dk=document.createElement('nav');dk.id='np-dock';dk.setAttribute('aria-label','Main');dk.innerHTML='<a class="me" href="index.html" aria-label="Home"><img src="harini-avatar2.jpg?v=3" alt=""></a><a href="index.html#work" class="on">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>';document.body.appendChild(dk);
  // top: before the hero block that holds the old h1
  var W=document.documentElement.clientWidth,a=h1.parentElement;while(a.parentElement&&a.parentElement!==document.documentElement){var pd=getComputedStyle(a.parentElement).display;if(a.offsetWidth>=W*.85&&!/flex|grid/.test(pd))break;a=a.parentElement;}
  var top=document.createElement('div');top.id='np-top';top.innerHTML=C.top.replace('%LEDE%',h1.innerText.replace(/\s+/g,' ').trim());
