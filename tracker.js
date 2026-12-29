@@ -13,16 +13,17 @@ var SHEET_URL = 'https://script.google.com/macros/s/AKfycbxustBQqMcThk9LBFKBWGZN
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     var ls = window.localStorage, ss = window.sessionStorage, q = new URLSearchParams(location.search);
 
-    /* Visit any page once with ?me=1 to stop counting your own visits on that browser (?me=0 undoes it). */
+    /* Open any page once with ?me=1 and every later visit from that browser is recorded as "me" (?me=0 undoes it). */
     if (q.get('me') === '1') ls.setItem('hp-me', '1');
     if (q.get('me') === '0') ls.removeItem('hp-me');
-    if (ls.getItem('hp-me') === '1') return;
+    var me = ls.getItem('hp-me') === '1';
 
     /* Company links look like .../Portfolio/?ref=razorpay. The ref is remembered for 30 days on that browser,
        so every page they open afterwards is credited to that link. */
     var ref = (q.get('ref') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
     var now = Date.now();
-    if (ref) ls.setItem('hp-ref', JSON.stringify({ r: ref, t: now }));
+    if (me) ref = 'me';
+    else if (ref) ls.setItem('hp-ref', JSON.stringify({ r: ref, t: now }));
     else { try { var s = JSON.parse(ls.getItem('hp-ref') || 'null'); if (s && now - s.t < 30 * 864e5) ref = s.r; } catch (e) {} }
 
     var vid = ls.getItem('hp-vid'); if (!vid) { vid = Math.random().toString(36).slice(2, 10); ls.setItem('hp-vid', vid); }
